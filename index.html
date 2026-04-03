@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bemba Smash Burger — Barcelona</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --negro: #111111;
+      --negro2: #1c1c1c;
+      --amarillo: #f0c040;
+      --crema: #f5f0e8;
+      --gris: #888;
+      --rojo: #c0392b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--negro);
+      color: var(--crema);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(17,17,17,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--amarillo);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--crema);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--amarillo); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      background:
+        linear-gradient(to bottom, rgba(17,17,17,0.7) 0%, rgba(17,17,17,0.95) 100%),
+        url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80') center/cover no-repeat;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--amarillo);
+      color: var(--negro);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 4px;
+      color: var(--crema);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: var(--amarillo); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #bbb;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      border: 1px solid #333;
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #bbb;
+      border-radius: 2px;
+    }
+
+    .badge strong { color: var(--amarillo); }
+
+    .btn {
+      display: inline-block;
+      background: var(--amarillo);
+      color: var(--negro);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { background: #ffd55a; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--amarillo);
+      color: var(--amarillo);
+      margin-left: 12px;
+    }
+
+    .btn-outline:hover { background: var(--amarillo); color: var(--negro); }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 5%; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .section-body {
+      color: #aaa;
+      max-width: 600px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* ── NOSOTROS ── */
+    .about {
+      background: var(--negro2);
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 4px;
+      filter: brightness(0.9) saturate(1.2);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .stat {
+      border-left: 3px solid var(--amarillo);
+      padding-left: 16px;
+    }
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--amarillo);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── CARTA ── */
+    .menu { background: var(--negro); }
+
+    .menu-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .menu-header .section-body { margin: 0 auto; text-align: center; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+    }
+
+    .menu-item {
+      background: var(--negro2);
+      padding: 32px;
+      border: 1px solid #222;
+      transition: border-color 0.2s;
+    }
+
+    .menu-item:hover { border-color: var(--amarillo); }
+
+    .menu-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .menu-item-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: var(--crema);
+    }
+
+    .menu-item-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--amarillo);
+    }
+
+    .menu-item-desc {
+      font-size: 0.88rem;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    .menu-item-badge {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+
+    .badge-star { background: var(--amarillo); color: var(--negro); }
+    .badge-veg  { background: #2d6a2d; color: #a5f0a5; }
+    .badge-sg   { background: #2a2a2a; color: #888; border: 1px solid #444; }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 48px;
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    /* ── LOCALES ── */
+    .locations { background: var(--negro2); }
+
+    .locations-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .locations-header {
+      margin-bottom: 60px;
+    }
+
+    .locations-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .location-card {
+      background: var(--negro);
+      border: 1px solid #222;
+      padding: 40px;
+      border-radius: 4px;
+    }
+
+    .location-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: #222;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .location-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: var(--amarillo);
+      margin-bottom: 8px;
+    }
+
+    .location-address {
+      font-size: 0.95rem;
+      color: #aaa;
+      margin-bottom: 24px;
+    }
+
+    .hours-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 12px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid #1e1e1e;
+      color: #bbb;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row .day { color: #777; }
+    .closed { color: #555 !important; }
+
+    .location-note {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #555;
+      font-style: italic;
+    }
+
+    /* ── CONTACTO ── */
+    .contact { background: var(--negro); }
+
+    .contact-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 48px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--negro2);
+      border: 1px solid #2a2a2a;
+      padding: 16px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--crema);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .contact-link:hover { border-color: var(--amarillo); background: #222; }
+
+    .contact-link svg { width: 20px; height: 20px; fill: var(--amarillo); flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1e1e1e;
+      padding: 40px 5%;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--amarillo);
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: #444;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .locations-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-outline { margin-left: 0; margin-top: 12px; }
+
+      .hero-buttons { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#inicio" class="nav-logo">Bemba</a>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#locales">Locales</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-tag">Barcelona · Smash Burgers Artesanales</div>
+    <h1>BEMBA<br><span>SMASH</span><br>BURGER</h1>
+    <p class="hero-sub">Smash de barrio. Sin pretensiones.</p>
+    <div class="hero-badges">
+      <div class="badge"><strong>4.9 ⭐</strong> +1.200 reseñas</div>
+      <div class="badge">Gràcia & Sant Gervasi</div>
+      <div class="badge">Sin reservas</div>
+      <div class="badge">Take away</div>
+    </div>
+    <div class="hero-buttons">
+      <a href="#carta" class="btn">Ver la carta</a>
+      <a href="#locales" class="btn btn-outline">Cómo llegar</a>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="about" id="nosotros">
+    <div class="about-inner">
+      <img
+        class="about-img"
+        src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80"
+        alt="Hamburguesa smash Bemba"
+      />
+      <div>
+        <p class="section-tag">Nuestra historia</p>
+        <h2 class="section-title">Más sabor.<br>Menos pretensiones.</h2>
+        <p class="section-body">
+          Somos tres argentinos que llegaron a Barcelona con una obsesión:
+          la hamburguesa perfecta. Sin adornos, sin carta infinita.
+          Sólo carne de calidad aplastada en la plancha, queso fundido
+          y pan brioche artesanal.
+        </p>
+        <p class="section-body" style="margin-top:16px;">
+          <strong style="color:var(--crema);">Bemba</strong> es lunfardo argentino para «labios» —
+          los mismos que mejor saben lo que es una buena hamburguesa.
+          Dos locales de barrio, cocina abierta, y una carta que cabe
+          en la palma de la mano.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-number">4.9</div>
+            <div class="stat-label">Valoración media</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">+1.200</div>
+            <div class="stat-label">Reseñas Google</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Locales en BCN</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">#1</div>
+            <div class="stat-label">Smash Burger BCN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="menu" id="carta">
+    <div class="menu-inner">
+      <div class="menu-header">
+        <p class="section-tag">La carta</p>
+        <h2 class="section-title">Poca carta,<br>mucho sabor.</h2>
+        <p class="section-body">
+          Apostamos por hacer pocas cosas y hacerlas muy bien.
+          Ingredientes de primera, técnica smash y recetas sin trampa.
+        </p>
+      </div>
+
+      <!-- HAMBURGUESAS -->
+      <p class="section-tag" style="margin-bottom:16px;">Burgers</p>
+      <div class="menu-grid" style="margin-bottom:4px;">
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Cheeseburger</div>
+            <div class="menu-item-price">8.50€</div>
+          </div>
+          <p class="menu-item-desc">
+            Smash de ternera (100g), cheddar, pepinillos caseros,
+            ketchup, mostaza y cebolla.
+          </p>
+          <span class="menu-item-badge badge-sg">Sin gluten disponible +1€</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Doble Bacon Cheeseburger</div>
+            <div class="menu-item-price">12.50€</div>
+          </div>
+          <p class="menu-item-desc">
+            Doble smash de ternera, doble cheddar, bacon,
+            pepinillos caseros, ketchup, mostaza y cebolla.
+          </p>
+          <span class="menu-item-badge badge-sg">Sin gluten disponible +1€</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Bemba Burger</div>
+            <div class="menu-item-price">13€</div>
+          </div>
+          <p class="menu-item-desc">
+            Smash de ternera (100g) + smash de chorizo criollo (100g),
+            doble cheddar, salsa criolla, cogombrets, mostaza.
+          </p>
+          <span class="menu-item-badge badge-star">⭐ Nuestra favorita</span>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Veggie Burger</div>
+            <div class="menu-item-price">10€</div>
+          </div>
+          <p class="menu-item-desc">
+            Smash de remolacha y quinoa (100g), cheddar, lechuga,
+            doble cebolla, mayonesa.
+          </p>
+          <span class="menu-item-badge badge-veg">Vegetariana</span>
+        </div>
+
+      </div>
+
+      <!-- PATATAS -->
+      <p class="section-tag" style="margin:40px 0 16px;">Patatas</p>
+      <div class="menu-grid" style="margin-bottom:4px;">
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Patatas Fritas</div>
+            <div class="menu-item-price">3.50€</div>
+          </div>
+          <p class="menu-item-desc">
+            Crujientes por fuera, tiernas por dentro.
+          </p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Patatas Bemba</div>
+            <div class="menu-item-price">6.50€</div>
+          </div>
+          <p class="menu-item-desc">
+            Patatas fritas con cheddar fundido, bacon crujiente
+            y cebollino. Las más pedidas.
+          </p>
+          <span class="menu-item-badge badge-star">Muy recomendadas</span>
+        </div>
+
+      </div>
+
+      <!-- BEBIDAS -->
+      <p class="section-tag" style="margin:40px 0 16px;">Bebidas</p>
+      <div class="menu-grid" style="margin-bottom:4px;">
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Refrescos</div>
+            <div class="menu-item-price">2.50€</div>
+          </div>
+          <p class="menu-item-desc">
+            Coca-Cola, Coca-Cola Zero, Fanta Limón / Naranja,
+            Aquarius Limón, Nestea Limón, Vichy Catalán, Agua.
+          </p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Cerveza</div>
+            <div class="menu-item-price">3€ – 4€</div>
+          </div>
+          <p class="menu-item-desc">
+            Estrella Galicia · Estrella Galicia Sin Gluten · Estrella 0,0 — 3€<br>
+            Punk IPA — 4€
+          </p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">Vino</div>
+            <div class="menu-item-price">4€</div>
+          </div>
+          <p class="menu-item-desc">
+            Copa de vino blanco o tinto.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="menu-note">
+        *Pan sin gluten disponible en cualquier burger — +1€ · *Extra smash — 2.5€<br>
+        Consulta novedades en <a href="https://instagram.com/bemba_bcn" target="_blank" style="color:var(--amarillo);">@bemba_bcn</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- LOCALES -->
+  <section class="locations" id="locales">
+    <div class="locations-inner">
+      <div class="locations-header">
+        <p class="section-tag">Dónde estamos</p>
+        <h2 class="section-title">Dos locales.<br>Un barrio cada uno.</h2>
+      </div>
+
+      <div class="locations-grid">
+
+        <div class="location-card">
+          <div class="location-number">01</div>
+          <div class="location-name">Gràcia</div>
+          <p class="location-address">
+            Carrer de l'Encarnació, 38<br>
+            Gràcia, 08024 Barcelona
+          </p>
+          <p class="hours-title">Horario</p>
+          <div class="hours-row"><span class="day">Lunes</span><span class="closed">Cerrado</span></div>
+          <div class="hours-row"><span class="day">Martes — Domingo</span><span>13:30–15:30 · 19:30–23:00</span></div>
+          <p class="location-note">Sin reservas · Se admite take away</p>
+        </div>
+
+        <div class="location-card">
+          <div class="location-number">02</div>
+          <div class="location-name">Sant Gervasi</div>
+          <p class="location-address">
+            Carrer de Marià Cubí, 179<br>
+            Sarrià-Sant Gervasi, 08021 Barcelona
+          </p>
+          <p class="hours-title">Horario</p>
+          <div class="hours-row"><span class="day">Lunes</span><span class="closed">Cerrado</span></div>
+          <div class="hours-row"><span class="day">Martes — Domingo</span><span>13:30–15:30 · 19:30–23:00</span></div>
+          <p class="location-note">Sin reservas · Se admite take away</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="contact-inner">
+      <p class="section-tag">Contacto</p>
+      <h2 class="section-title">¿Alguna pregunta?</h2>
+      <p class="section-body" style="margin:0 auto;">
+        La mejor forma de seguirnos es por Instagram, donde publicamos
+        novedades, horarios especiales y todo lo que sale de la plancha.
+      </p>
+      <div class="contact-links">
+
+        <a href="https://instagram.com/bemba_bcn" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          @bemba_bcn
+        </a>
+
+        <a href="mailto:bembasmashburger@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          bembasmashburger@gmail.com
+        </a>
+
+        <a href="https://maps.google.com/?q=Carrer+de+l'Encarnació+38+Barcelona" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          Cómo llegar — Gràcia
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">BEMBA SMASH BURGER</div>
+    <p class="footer-copy">© 2025 Bemba Smash Burger · Barcelona · Smash de barrio. Sin pretensiones.</p>
+  </footer>
+
+</body>
+</html>
